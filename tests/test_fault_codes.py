@@ -66,7 +66,7 @@ def test_decode_alarm_bitmap_unknown_bit_uses_unknown_label() -> None:
     assert decoded[0]["tentative_description"].startswith("Unknown fault")
 
 
-def test_heat_mode_to_name_none_returns_none() -> None:
+def test_missing_heat_mode() -> None:
     assert heat_mode_to_name(None) is None
 
 
