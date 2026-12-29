@@ -84,8 +84,8 @@ is actually reported by the unit, so the exact set varies by model and firmware.
 | `binary_sensor` | Compressor running                        | Heat pump units only                                                                                                                       |
 | `binary_sensor` | Evaporator fan running                    | Heat pump units only (diagnostic)                                                                                                          |
 | `binary_sensor` | Upper / lower element running             | Electric resistance elements                                                                                                               |
-| `binary_sensor` | Global error                              | Diagnostic problem indicator                                                                                                               |
-| `binary_sensor` | Water overheat                            | Diagnostic problem indicator                                                                                                               |
+| `binary_sensor` | Global error                              | Diagnostic problem indicator; `last_reported` attribute — see notes below                                                                  |
+| `binary_sensor` | Water overheat                            | Diagnostic problem indicator; `last_reported` attribute — see notes below                                                                  |
 | `button`        | Reboot controller                         | Writes `controller_reboot=1`                                                                                                               |
 | `button`        | Reboot Wi-Fi                              | Writes `wifi_reboot=1`                                                                                                                     |
 | `number`        | Vacation mode days                        | 1-199 days, writes `set_vacation_mode_days`                                                                                                |
@@ -111,12 +111,24 @@ has been observed to disagree with field behavior on those units. Treat
 the description attribute as a hypothesis, not as authoritative.
 
 Bradford White's cloud API has no write permission for the latched
-`alarm` bitmap, `global_error`, or `water_overheat_notify` outputs:
-the **Clear alarm counts** button only resets the controller's stored
-`alarm_count` value and does not clear a latched fault. Field testing on
-personality 63A also shows that **Reset filter** does not clear the
-latched alarm bit. Use the keypad Service Mode procedure below to clear
-latched faults at the unit.
+`alarm` bitmap, `global_error`, or `water_overheat_notify` outputs, so
+this integration cannot clear a latched fault remotely. The **Clear alarm
+counts** and **Reset filter** buttons in earlier versions did not clear
+one either, and have been removed. Use the keypad Service Mode procedure
+below to clear latched faults at the unit.
+
+### Checking a fault flag that looks stuck
+
+**Global error** and **Water overheat** show the last value the cloud
+received, however old it is. Their `last_reported` attribute shows when
+that was, in UTC. For any other property, check `data_updated_at` in the
+[diagnostics download](#diagnostics).
+
+An old timestamp does not mean the flag is wrong. The heater may only
+report these flags when they change, so a fault that is still active could
+also have an old timestamp. Before treating a flag as stale, check the
+front panel and the **Active alarms** sensor. If neither shows a fault,
+try the procedure below.
 
 ### How to clear a latched fault at the unit
 

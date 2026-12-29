@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from typing import Any
 
 from bradford_white_connect_client.types import Device
 from homeassistant.components.binary_sensor import (
@@ -19,7 +20,11 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from . import BradfordWhiteConnectData
 from .const import DOMAIN
 from .entity import BradfordWhiteConnectDescribedStatusEntity
-from .helper import get_device_property_value, has_property
+from .helper import (
+    get_device_property_updated_at,
+    get_device_property_value,
+    has_property,
+)
 
 
 def _is_truthy(device: Device, property_name: str) -> bool | None:
@@ -33,12 +38,20 @@ def _is_truthy(device: Device, property_name: str) -> bool | None:
         return bool(val)
 
 
+def _last_reported(property_name: str) -> Callable[[Device], dict[str, Any]]:
+    """Build an attributes function exposing when a property last reported."""
+    return lambda device: {
+        "last_reported": get_device_property_updated_at(device, property_name)
+    }
+
+
 @dataclass(frozen=True, kw_only=True)
 class BWBinarySensorDescription(BinarySensorEntityDescription):
     """Describes a BW property exposed as a binary sensor."""
 
     value_fn: Callable[[Device], bool | None]
     supported_fn: Callable[[Device], bool] = lambda device: True
+    extra_state_attributes_fn: Callable[[Device], dict[str, Any]] | None = None
 
 
 PROPERTY_BINARY_SENSORS: tuple[BWBinarySensorDescription, ...] = (
@@ -78,6 +91,7 @@ PROPERTY_BINARY_SENSORS: tuple[BWBinarySensorDescription, ...] = (
         entity_category=EntityCategory.DIAGNOSTIC,
         value_fn=lambda device: _is_truthy(device, "global_error"),
         supported_fn=has_property("global_error"),
+        extra_state_attributes_fn=_last_reported("global_error"),
     ),
     BWBinarySensorDescription(
         key="water_overheat",
@@ -86,6 +100,7 @@ PROPERTY_BINARY_SENSORS: tuple[BWBinarySensorDescription, ...] = (
         entity_category=EntityCategory.DIAGNOSTIC,
         value_fn=lambda device: _is_truthy(device, "water_overheat_notify"),
         supported_fn=has_property("water_overheat_notify"),
+        extra_state_attributes_fn=_last_reported("water_overheat_notify"),
     ),
 )
 
@@ -119,3 +134,9 @@ class BradfordWhiteConnectPropertyBinarySensor(
     def is_on(self) -> bool | None:
         """Return True if the underlying property reports an active state."""
         return self.entity_description.value_fn(self.device)
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any] | None:
+        """Return optional extra attributes (e.g. when a fault flag last reported)."""
+        attrs_fn = self.entity_description.extra_state_attributes_fn
+        return attrs_fn(self.device) if attrs_fn is not None else None
