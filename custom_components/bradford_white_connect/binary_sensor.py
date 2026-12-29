@@ -38,10 +38,10 @@ def _is_truthy(device: Device, property_name: str) -> bool | None:
         return bool(val)
 
 
-def _last_reported(property_name: str) -> Callable[[Device], dict[str, Any]]:
+def _cloud_last_reported(property_name: str) -> Callable[[Device], dict[str, Any]]:
     """Build an attributes function exposing when a property last reported."""
     return lambda device: {
-        "last_reported": get_device_property_updated_at(device, property_name)
+        "cloud_last_reported": get_device_property_updated_at(device, property_name)
     }
 
 
@@ -91,7 +91,7 @@ PROPERTY_BINARY_SENSORS: tuple[BWBinarySensorDescription, ...] = (
         entity_category=EntityCategory.DIAGNOSTIC,
         value_fn=lambda device: _is_truthy(device, "global_error"),
         supported_fn=has_property("global_error"),
-        extra_state_attributes_fn=_last_reported("global_error"),
+        extra_state_attributes_fn=_cloud_last_reported("global_error"),
     ),
     BWBinarySensorDescription(
         key="water_overheat",
@@ -100,7 +100,7 @@ PROPERTY_BINARY_SENSORS: tuple[BWBinarySensorDescription, ...] = (
         entity_category=EntityCategory.DIAGNOSTIC,
         value_fn=lambda device: _is_truthy(device, "water_overheat_notify"),
         supported_fn=has_property("water_overheat_notify"),
-        extra_state_attributes_fn=_last_reported("water_overheat_notify"),
+        extra_state_attributes_fn=_cloud_last_reported("water_overheat_notify"),
     ),
 )
 

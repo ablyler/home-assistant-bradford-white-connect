@@ -84,8 +84,8 @@ is actually reported by the unit, so the exact set varies by model and firmware.
 | `binary_sensor` | Compressor running                        | Heat pump units only                                                                                                                       |
 | `binary_sensor` | Evaporator fan running                    | Heat pump units only (diagnostic)                                                                                                          |
 | `binary_sensor` | Upper / lower element running             | Electric resistance elements                                                                                                               |
-| `binary_sensor` | Global error                              | Diagnostic problem indicator; `last_reported` attribute — see notes below                                                                  |
-| `binary_sensor` | Water overheat                            | Diagnostic problem indicator; `last_reported` attribute — see notes below                                                                  |
+| `binary_sensor` | Global error                              | Diagnostic problem indicator; `cloud_last_reported` attribute — see notes below                                                            |
+| `binary_sensor` | Water overheat                            | Diagnostic problem indicator; `cloud_last_reported` attribute — see notes below                                                            |
 | `button`        | Reboot controller                         | Writes `controller_reboot=1`                                                                                                               |
 | `button`        | Reboot Wi-Fi                              | Writes `wifi_reboot=1`                                                                                                                     |
 | `number`        | Vacation mode days                        | 1-199 days, writes `set_vacation_mode_days`                                                                                                |
@@ -120,7 +120,7 @@ below to clear latched faults at the unit.
 ### Checking a fault flag that looks stuck
 
 **Global error** and **Water overheat** show the last value the cloud
-received, however old it is. Their `last_reported` attribute shows when
+received, however old it is. Their `cloud_last_reported` attribute shows when
 that was, in UTC. For any other property, check `data_updated_at` in the
 [diagnostics download](#diagnostics).
 
