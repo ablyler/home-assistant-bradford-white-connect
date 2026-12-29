@@ -29,6 +29,17 @@ def get_device_property_value(device: Device, property_name: str) -> Any:
     return getattr(prop, "value", None)
 
 
+def get_device_property_updated_at(device: Device, property_name: str) -> str | None:
+    """Return when the cloud last received a value for a property, if known.
+
+    This is the property's ``data_updated_at`` timestamp, passed through as the
+    ISO 8601 string the API reports. An old timestamp does not prove the value
+    is wrong: the property may simply not have changed.
+    """
+    properties = getattr(device, "properties", None) or {}
+    return getattr(properties.get(property_name), "data_updated_at", None) or None
+
+
 def has_property(name: str) -> Callable[[Device], bool]:
     """Build a ``supported_fn(device) -> bool`` that checks a property's presence.
 
