@@ -33,7 +33,7 @@ jobs:
           pip install pipenv
           pipenv install
       - name: Run Trunk Check
-        uses: trunk-io/trunk-action@v1
+        uses: trunk-io/trunk-action@v2.0.0
 
   validate-hassfest:
     name: Hassfest
