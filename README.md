@@ -1,7 +1,7 @@
 # home-assistant-bradford-white-connect
 
 [![GitHub Release][releases-shield]][releases]
-[![hacs][hacsbadge]][hacs]
+[![Home Assistant Marketplace][marketplace-badge]][marketplace-repository]
 
 This custom component for Home Assistant adds support for managing your water heater via the **Bradford White Connect** platform.
 
@@ -21,18 +21,46 @@ cloud-reported `connection_status` is informational only.
 
 ## Installation instructions
 
-### Using HACS
+### Install with Marketplace
 
-The easiest way to install this integration is with [HACS][hacs]. First, [install HACS][hacs-download] if you don't have it yet.\
-Click on the link below or search for `Bradford White Connect` in HACS.\
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ablyler&repository=home-assistant-bradford-white-connect&category=integration)\
-Click download and after this, restart Home Assistant.
+Home Assistant 2026.11 and later include [Marketplace][marketplace]. Sign in
+as an administrator, review the community warning and connect GitHub if prompted.
+
+[![Open Bradford White Connect in Marketplace][marketplace-repository-badge]][marketplace-repository]
+
+1. Use the button above or open **Settings → Marketplace** and search for
+   **Bradford White Connect**.
+2. If the repository is missing, select **Add from link**, paste
+   `https://github.com/ablyler/home-assistant-bradford-white-connect` into
+   **GitHub link** and select **Add**. If asked for a type, choose
+   **Integration** and select **Add** again.
+3. Open **Bradford White Connect**, select **Install**, review the version
+   and confirm **Install**.
+4. Restart Home Assistant if prompted, then [configure the integration](#configuring).
+
+Install future releases under **Settings → Updates** and restart Home Assistant
+to apply each update.
+
+**Already using HACS?** When you upgrade to Home Assistant 2026.11 or later,
+Marketplace migrates your HACS installation automatically. You can keep your
+existing Bradford White Connect configuration.
+
+### Install with HACS on older versions
+
+If you're running a compatible Home Assistant version before 2026.11,
+[install HACS][hacs-download] if needed. Search for **Bradford White Connect**
+in HACS, select **Download** and restart Home Assistant. Then
+[configure the integration](#configuring).
 
 ### Manual installation
 
-1. Update Home Assistant to version 2021.12 or newer.
-2. Clone this repository.
-3. Copy the `custom_components/bradford_white_connect` folder into your Home Assistant's `custom_components` folder.
+1. Clone this repository.
+2. Copy the `custom_components/bradford_white_connect` folder into the
+   `custom_components` folder in your Home Assistant configuration directory.
+3. Restart Home Assistant and [configure the integration](#configuring).
+
+To update manually, replace the `bradford_white_connect` folder with the
+copy from the latest [release][releases] and restart Home Assistant.
 
 ## Releases
 
@@ -40,9 +68,12 @@ Changes to the integration merged into `main` are released automatically after l
 
 ## Configuring
 
-1. Add the `Bradford White Connect` integration via the Home Assistant UI. Using My Home Assistant, you can click:\
-   [![Add Bradford White Connect][add-integration-badge]][add-integration]\
-   Or go to `Settings -> Devices & Services`, click `+ Add Integration`, and search for `Bradford White Connect`.
+1. If setup didn't open automatically, use the button below or go to
+   **Settings → Devices & services → Add integration** and search for
+   **Bradford White Connect**.
+
+   [![Add Bradford White Connect][add-integration-badge]][add-integration]
+
 2. Enter your **Bradford White Connect** email address and password.
 3. The integration will authenticate with the Bradford White Connect cloud API and discover the water heaters registered to your account.
 
@@ -221,9 +252,11 @@ Bradford White Connect and other names are trademarks of their respective owners
 
 [add-integration]: https://my.home-assistant.io/redirect/config_flow_start/?domain=bradford_white_connect
 [add-integration-badge]: https://my.home-assistant.io/badges/config_flow_start.svg
-[hacs]: https://hacs.xyz
-[hacs-download]: https://hacs.xyz/docs/setup/download
-[hacsbadge]: https://img.shields.io/badge/HACS-Default-blue.svg?style=flat
+[marketplace]: https://www.home-assistant.io/integrations/marketplace/
+[marketplace-badge]: https://img.shields.io/badge/Home_Assistant-Marketplace-blue.svg?style=flat
+[marketplace-repository]: https://my.home-assistant.io/redirect/marketplace_repository/?owner=ablyler&repository=home-assistant-bradford-white-connect&category=integration
+[marketplace-repository-badge]: https://my.home-assistant.io/badges/marketplace_repository.svg
+[hacs-download]: https://www.hacs.xyz/docs/use/download/download/
 [ha-logs]: https://my.home-assistant.io/redirect/logs
 [ha-logs-badge]: https://my.home-assistant.io/badges/logs.svg
 [ha-service]: https://my.home-assistant.io/redirect/developer_call_service/?service=logger.set_level
